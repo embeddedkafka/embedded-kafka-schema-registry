@@ -16,7 +16,8 @@ case class EmbeddedKafkaConfigImpl(
     customBrokerProperties: Map[String, String],
     customProducerProperties: Map[String, String],
     customConsumerProperties: Map[String, String],
-    customSchemaRegistryProperties: Map[String, String]
+    customSchemaRegistryProperties: Map[String, String],
+    features: Map[String, Short]
 ) extends EmbeddedKafkaConfig {
   override val numberOfThreads: Int = 3
 }
@@ -33,7 +34,8 @@ object EmbeddedKafkaConfig {
       customBrokerProperties: Map[String, String] = Map.empty,
       customProducerProperties: Map[String, String] = Map.empty,
       customConsumerProperties: Map[String, String] = Map.empty,
-      customSchemaRegistryProperties: Map[String, String] = Map.empty
+      customSchemaRegistryProperties: Map[String, String] = Map.empty,
+      features: Map[String, Short] = Map.empty
   ): EmbeddedKafkaConfig =
     EmbeddedKafkaConfigImpl(
       kafkaPort,
@@ -42,6 +44,7 @@ object EmbeddedKafkaConfig {
       customBrokerProperties,
       customProducerProperties,
       customConsumerProperties,
-      customSchemaRegistryProperties
+      customSchemaRegistryProperties,
+      features
     )
 }
