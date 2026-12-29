@@ -103,7 +103,8 @@ object EmbeddedKafka
       customBrokerProperties = config.customBrokerProperties,
       customProducerProperties = config.customProducerProperties,
       customConsumerProperties = config.customConsumerProperties,
-      customSchemaRegistryProperties = config.customSchemaRegistryProperties
+      customSchemaRegistryProperties = config.customSchemaRegistryProperties,
+      features = config.features
     )
 
     val server = EmbeddedKWithSR(
